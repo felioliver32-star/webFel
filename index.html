@@ -374,8 +374,55 @@
       </button>
     </div>
 
-    <div class="cart-body" id="cart-items-container">
-      <!-- Dynamically rendered via app.js -->
+    <div class="cart-content-scroll" id="cart-content-scroll">
+      <div class="cart-body" id="cart-items-container">
+        <!-- Dynamically rendered via app.js -->
+      </div>
+
+      <!-- SHIPPING CALCULATOR -->
+      <div class="cart-shipping-box" id="cart-shipping-box" style="display: none;">
+        <div class="cart-shipping-header">
+          <span class="cart-shipping-title">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+            Calcular costo de envío
+          </span>
+        </div>
+        <div class="cart-shipping-form">
+          <input
+            type="text"
+            id="cart-shipping-zip"
+            class="cart-shipping-input"
+            placeholder="Código postal (ej: 3000)"
+            maxlength="8"
+            autocomplete="postal-code"
+          />
+          <button type="button" id="cart-shipping-calc-btn" class="cart-shipping-btn">Calcular</button>
+        </div>
+        <div id="cart-shipping-error" class="cart-shipping-error" style="display: none;"></div>
+
+        <div class="cart-shipping-options" id="cart-shipping-options" style="display: none;">
+          <label class="cart-shipping-option" id="shipping-opt-branch-label" for="shipping-opt-branch">
+            <div class="cart-shipping-opt-left">
+              <input type="radio" name="cart-shipping-method" id="shipping-opt-branch" value="branch" />
+              <span class="cart-shipping-opt-title">Envío a sucursal de Correo Argentino</span>
+            </div>
+            <span class="cart-shipping-opt-cost" id="shipping-opt-branch-cost">$ 9.500</span>
+          </label>
+
+          <label class="cart-shipping-option" id="shipping-opt-home-label" for="shipping-opt-home">
+            <div class="cart-shipping-opt-left">
+              <input type="radio" name="cart-shipping-method" id="shipping-opt-home" value="home" />
+              <span class="cart-shipping-opt-title">Envío a domicilio</span>
+            </div>
+            <span class="cart-shipping-opt-cost" id="shipping-opt-home-cost">$ 13.000</span>
+          </label>
+        </div>
+      </div>
     </div>
 
     <div class="cart-footer" id="cart-footer">
@@ -390,13 +437,15 @@
           <span id="cart-discount-label">Descuento Colección 2 AM:</span>
           <span id="cart-discount-price" class="cart-discount-value">-$0</span>
         </div>
+        <div class="cart-summary-row shipping-row" id="cart-shipping-row" style="display: none;">
+          <span id="cart-shipping-label">Envío:</span>
+          <span id="cart-shipping-price" class="cart-shipping-value">$0</span>
+        </div>
         <div class="cart-total-row">
-          <span>Total Estimado:</span>
+          <span id="cart-total-label">Total:</span>
           <span class="cart-total-price" id="cart-total-price">$0</span>
         </div>
       </div>
-
-      <div class="cart-shipping-note">El valor del envio se calcula por whatsapp.</div>
 
       <a href="#" id="cart-whatsapp-btn" class="btn btn-primary btn-whatsapp-cart" target="_blank">
         <svg style="width: 20px; height: 20px; fill: currentColor;" viewBox="0 0 24 24">

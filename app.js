@@ -186,9 +186,120 @@ function formatPrice(amount) {
 }
 
 // ----------------------------------------
-// SHOPPING CART STATE MANAGEMENT
+// SHOPPING CART & SHIPPING STATE MANAGEMENT
 // ----------------------------------------
 let cart = [];
+let shippingState = {
+  zip: '',
+  method: null, // 'branch' | 'home'
+  cost: 0
+};
+
+function loadShipping() {
+  try {
+    const saved = localStorage.getItem('fel_shipping');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      shippingState = {
+        zip: parsed.zip || '',
+        method: parsed.method || null,
+        cost: typeof parsed.cost === 'number' ? parsed.cost : 0
+      };
+    }
+  } catch (e) {
+    shippingState = { zip: '', method: null, cost: 0 };
+  }
+}
+
+function saveShipping() {
+  try {
+    localStorage.setItem('fel_shipping', JSON.stringify(shippingState));
+  } catch (e) {
+    console.error('Error guardando costo de envío:', e);
+  }
+}
+
+function calculateShipping(zipInputVal) {
+  const zip = (zipInputVal || '').trim();
+  const errorEl = document.getElementById('cart-shipping-error');
+
+  if (!zip) {
+    if (errorEl) {
+      errorEl.textContent = 'Por favor, ingresá un código postal.';
+      errorEl.style.display = 'block';
+    }
+    return false;
+  }
+
+  if (errorEl) {
+    errorEl.textContent = '';
+    errorEl.style.display = 'none';
+  }
+
+  shippingState.zip = zip;
+
+  if (!shippingState.method) {
+    shippingState.method = 'branch';
+  }
+
+  // Same price for all postal codes, including 3000
+  shippingState.cost = shippingState.method === 'home' ? 13000 : 9500;
+
+  saveShipping();
+  renderShippingUI();
+  updateCartUI();
+  return true;
+}
+
+function selectShippingMethod(method) {
+  shippingState.method = method;
+  shippingState.cost = method === 'home' ? 13000 : 9500;
+  saveShipping();
+  renderShippingUI();
+  updateCartUI();
+}
+
+function renderShippingUI() {
+  const zipInput = document.getElementById('cart-shipping-zip');
+  const optionsContainer = document.getElementById('cart-shipping-options');
+  const branchRadio = document.getElementById('shipping-opt-branch');
+  const homeRadio = document.getElementById('shipping-opt-home');
+  const branchLabel = document.getElementById('shipping-opt-branch-label');
+  const homeLabel = document.getElementById('shipping-opt-home-label');
+  const branchCost = document.getElementById('shipping-opt-branch-cost');
+  const homeCost = document.getElementById('shipping-opt-home-cost');
+
+  if (zipInput && shippingState.zip && !zipInput.value) {
+    zipInput.value = shippingState.zip;
+  }
+
+  if (!optionsContainer) return;
+
+  if (shippingState.zip) {
+    optionsContainer.style.display = 'flex';
+
+    if (branchCost) branchCost.textContent = formatPrice(9500);
+    if (homeCost) homeCost.textContent = formatPrice(13000);
+
+    if (branchRadio && homeRadio && branchLabel && homeLabel) {
+      if (shippingState.method === 'home') {
+        homeRadio.checked = true;
+        branchRadio.checked = false;
+        homeLabel.classList.add('selected');
+        branchLabel.classList.remove('selected');
+      } else {
+        branchRadio.checked = true;
+        homeRadio.checked = false;
+        branchLabel.classList.add('selected');
+        homeLabel.classList.remove('selected');
+      }
+    }
+  } else {
+    optionsContainer.style.display = 'none';
+    if (branchLabel) branchLabel.classList.remove('selected');
+    if (homeLabel) homeLabel.classList.remove('selected');
+  }
+}
 
 function loadCart() {
   try {
@@ -199,6 +310,7 @@ function loadCart() {
   } catch (e) {
     cart = [];
   }
+  loadShipping();
   updateCartUI();
 }
 
@@ -288,6 +400,7 @@ function updateCartUI() {
   // Update Items Container
   const container = document.getElementById('cart-items-container');
   const footer = document.getElementById('cart-footer');
+  const shippingBox = document.getElementById('cart-shipping-box');
   if (!container) return;
 
   if (cart.length === 0) {
@@ -304,8 +417,10 @@ function updateCartUI() {
       </div>
     `;
     if (footer) footer.style.display = 'none';
+    if (shippingBox) shippingBox.style.display = 'none';
   } else {
     if (footer) footer.style.display = 'block';
+    if (shippingBox) shippingBox.style.display = 'block';
 
     let subtotalAll = 0;
     const unitPrices2am = [];
@@ -397,41 +512,84 @@ function updateCartUI() {
     const discountRow = document.getElementById('cart-discount-row');
     const discountLabelEl = document.getElementById('cart-discount-label');
     const discountPriceEl = document.getElementById('cart-discount-price');
+    const shippingRow = document.getElementById('cart-shipping-row');
+    const shippingLabelEl = document.getElementById('cart-shipping-label');
+    const shippingPriceEl = document.getElementById('cart-shipping-price');
     const totalPriceEl = document.getElementById('cart-total-price');
+    const totalLabelEl = document.getElementById('cart-total-label');
 
-    if (discountAmount > 0) {
+    const hasShipping = Boolean(shippingState.zip && shippingState.method);
+    const shippingCost = hasShipping ? shippingState.cost : 0;
+    const finalTotalWithShipping = finalTotal + shippingCost;
+
+    renderShippingUI();
+
+    if (discountAmount > 0 || hasShipping) {
       if (subtotalRow) {
         subtotalRow.style.display = 'flex';
         if (subtotalPriceEl) subtotalPriceEl.textContent = formatPrice(subtotalAll);
       }
+    } else {
+      if (subtotalRow) subtotalRow.style.display = 'none';
+    }
+
+    if (discountAmount > 0) {
       if (discountRow) {
         discountRow.style.display = 'flex';
         if (discountLabelEl) discountLabelEl.textContent = discountLabelText;
         if (discountPriceEl) discountPriceEl.textContent = `-${formatPrice(discountAmount)}`;
       }
     } else {
-      if (subtotalRow) subtotalRow.style.display = 'none';
       if (discountRow) discountRow.style.display = 'none';
     }
 
-    if (totalPriceEl) totalPriceEl.textContent = formatPrice(finalTotal);
+    if (hasShipping) {
+      if (shippingRow) {
+        shippingRow.style.display = 'flex';
+        if (shippingLabelEl) {
+          shippingLabelEl.textContent = shippingState.method === 'home'
+            ? 'Envío a domicilio:'
+            : 'Envío a sucursal:';
+        }
+        if (shippingPriceEl) {
+          shippingPriceEl.textContent = `+${formatPrice(shippingCost)}`;
+          shippingPriceEl.className = 'cart-shipping-value';
+        }
+      }
+      if (totalLabelEl) totalLabelEl.textContent = 'Total:';
+    } else {
+      if (shippingRow) shippingRow.style.display = 'none';
+      if (totalLabelEl) totalLabelEl.textContent = 'Total Estimado:';
+    }
+
+    if (totalPriceEl) totalPriceEl.textContent = formatPrice(finalTotalWithShipping);
 
     // Update WhatsApp message
     const whatsappBtn = document.getElementById('cart-whatsapp-btn');
     if (whatsappBtn) {
-      let msg = `Hola Felipe, estoy interesad@ en estas prendas:\n\n`;
+      let msg = `Buenas, te mando mi carrito:\n\n`;
       cart.forEach(item => {
         const is2am = getItemCollection(item) === '2-am';
         const tag = is2am ? ' [Colección 2 AM]' : '';
         msg += `• ${item.name.trim()}${tag} (Talle: ${item.size}) x${item.quantity} — ${formatPrice(item.price * item.quantity)}\n`;
       });
 
-      if (discountAmount > 0) {
-        msg += `\nSubtotal: ${formatPrice(subtotalAll)}\n`;
-        msg += `${discountLabelText} -${formatPrice(discountAmount)}\n`;
+      if (hasShipping) {
+        const methodName = shippingState.method === 'home'
+          ? 'Envío a domicilio'
+          : 'Envío a sucursal de Correo Argentino';
+        msg += `• ${methodName} (${shippingState.zip}) — ${formatPrice(shippingCost)}\n`;
       }
 
-      msg += `\n*Total Estimado: ${formatPrice(finalTotal)} + envio. *\n\nPodemos coordinar el envio?`;
+      if (discountAmount > 0) {
+        msg += `• Descuento aplicado — -${formatPrice(discountAmount)}\n`;
+      }
+
+      const totalFormatted = hasShipping 
+        ? formatPrice(finalTotalWithShipping)
+        : `${formatPrice(finalTotal)} + envío`;
+
+      msg += `\n*Total: ${totalFormatted}*\n\n¿Podemos coordinar el pago?`;
 
       whatsappBtn.href = `https://wa.me/5493456450663?text=${encodeURIComponent(msg)}`;
     }
@@ -823,6 +981,58 @@ document.addEventListener('DOMContentLoaded', () => {
   const sizeChartModal = document.getElementById('size-chart-modal');
   const lightboxCloseBtn = document.getElementById('lightbox-close');
   const lightboxModal = document.getElementById('image-lightbox-modal');
+
+  // Shipping Calculator Event Listeners
+  const shippingCalcBtn = document.getElementById('cart-shipping-calc-btn');
+  const shippingZipInput = document.getElementById('cart-shipping-zip');
+  const branchRadio = document.getElementById('shipping-opt-branch');
+  const homeRadio = document.getElementById('shipping-opt-home');
+  const branchLabel = document.getElementById('shipping-opt-branch-label');
+  const homeLabel = document.getElementById('shipping-opt-home-label');
+
+  if (shippingCalcBtn && shippingZipInput) {
+    shippingCalcBtn.addEventListener('click', () => {
+      calculateShipping(shippingZipInput.value);
+    });
+
+    shippingZipInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        calculateShipping(shippingZipInput.value);
+      }
+    });
+
+    shippingZipInput.addEventListener('input', () => {
+      const errorEl = document.getElementById('cart-shipping-error');
+      if (errorEl) {
+        errorEl.textContent = '';
+        errorEl.style.display = 'none';
+      }
+    });
+  }
+
+  if (branchRadio) {
+    branchRadio.addEventListener('change', () => selectShippingMethod('branch'));
+  }
+  if (homeRadio) {
+    homeRadio.addEventListener('change', () => selectShippingMethod('home'));
+  }
+  if (branchLabel) {
+    branchLabel.addEventListener('click', (e) => {
+      if (e.target !== branchRadio) {
+        selectShippingMethod('branch');
+      }
+    });
+  }
+  if (homeLabel) {
+    homeLabel.addEventListener('click', (e) => {
+      if (e.target !== homeRadio) {
+        selectShippingMethod('home');
+      }
+    });
+  }
+
+  renderShippingUI();
 
   if (navCartBtn) navCartBtn.addEventListener('click', () => toggleCartDrawer(true));
   if (cartCloseBtn) cartCloseBtn.addEventListener('click', () => toggleCartDrawer(false));
