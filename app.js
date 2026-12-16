@@ -30,6 +30,22 @@ const COLLECTIONS = [
       "./assets/Short Denim Delantero.png",
       "./assets/Pantalon largo Denim.png"
     ]
+  },
+  {
+    id: "la-vencida",
+    name: "Colección La Vencida",
+    subtitle: "Cápsula N° 03",
+    season: "Colección 2026",
+    order: 3,
+    badge: "13 Piezas Exhibidas",
+    description: "Cápsula de verano confeccionada en tela waffle respirable y algodón rústico peinado intervenido en escocés.",
+    coverImage: "./assets/Remera raglan beige con marron.PNG",
+    previews: [
+      "./assets/Remera raglan beige con marron.PNG",
+      "./assets/Musculosa Beige.PNG",
+      "./assets/Remera raglan marron con gris.PNG",
+      "./assets/Remera raglan gris con beige.PNG"
+    ]
   }
 ];
 
@@ -173,6 +189,216 @@ const PRODUCTS = [
     materials: "Denim 10 oz",
     sizes: "S - M - L",
     sizeChartImage: "./assets/Tabla de talles - 4.png"
+  },
+
+  // COLECCIÓN LA VENCIDA
+  {
+    id: "musculosa-beige",
+    name: "Musculosa Beige",
+    collection: "la-vencida",
+    category: "remeras",
+    categoryLabel: "Remeras",
+    price: 19900,
+    availability: "instock",
+    availabilityLabel: "Disponible",
+    image: "./assets/Musculosa Beige.PNG",
+    images: ["./assets/Musculosa Beige.PNG"],
+    description: "Remera sin mangas elaborada en tela waffle ideal para ser usada en verano gracias a lo respirable y suave de la tela.",
+    materials: "Tela waffle",
+    sizes: "S - M - L",
+    sizeChartImage: "./assets/Tabla de talles Musculosas.png"
+  },
+  {
+    id: "musculosa-chocolate",
+    name: "Musculosa Chocolate",
+    collection: "la-vencida",
+    category: "remeras",
+    categoryLabel: "Remeras",
+    price: 19900,
+    availability: "instock",
+    availabilityLabel: "Disponible",
+    image: "./assets/Musculosa Marron.PNG",
+    images: ["./assets/Musculosa Marron.PNG"],
+    description: "Remera sin mangas elaborada en tela waffle ideal para ser usada en verano gracias a lo respirable y suave de la tela.",
+    materials: "Tela waffle",
+    sizes: "S - M - L",
+    sizeChartImage: "./assets/Tabla de talles Musculosas.png"
+  },
+  {
+    id: "musculosa-gris",
+    name: "Musculosa Gris",
+    collection: "la-vencida",
+    category: "remeras",
+    categoryLabel: "Remeras",
+    price: 19900,
+    availability: "instock",
+    availabilityLabel: "Disponible",
+    image: "./assets/Musculosa Gris.PNG",
+    images: ["./assets/Musculosa Gris.PNG"],
+    description: "Remera sin mangas elaborada en tela waffle ideal para ser usada en verano gracias a lo respirable y suave de la tela.",
+    materials: "Tela waffle",
+    sizes: "S - M - L",
+    sizeChartImage: "./assets/Tabla de talles Musculosas.png"
+  },
+  {
+    id: "remera-raglan-beige-marron",
+    name: "Remera raglan beige con marrón",
+    collection: "la-vencida",
+    category: "remeras",
+    categoryLabel: "Remeras",
+    price: 24500,
+    availability: "instock",
+    availabilityLabel: "Disponible",
+    image: "./assets/Remera raglan beige con marron.PNG",
+    images: ["./assets/Remera raglan beige con marron.PNG"],
+    description: "Remera con mangas estilo raglan para dar mayor comodidad al movimiento y elaborada en tela waffle, ideal para ser usada en verano gracias a lo respirable y suave de la tela.",
+    materials: "Tela waffle",
+    sizes: "S - M - L",
+    sizeChartImage: "./assets/Tabla de talles Remera Raglan.png"
+  },
+  {
+    id: "remera-raglan-beige-gris",
+    name: "Remera raglan beige con gris",
+    collection: "la-vencida",
+    category: "remeras",
+    categoryLabel: "Remeras",
+    price: 24500,
+    availability: "instock",
+    availabilityLabel: "Disponible",
+    image: "./assets/Remera raglan beige con gris.PNG",
+    images: ["./assets/Remera raglan beige con gris.PNG"],
+    description: "Remera con mangas estilo raglan para dar mayor comodidad al movimiento y elaborada en tela waffle, ideal para ser usada en verano gracias a lo respirable y suave de la tela.",
+    materials: "Tela waffle",
+    sizes: "S - M - L",
+    sizeChartImage: "./assets/Tabla de talles Remera Raglan.png"
+  },
+  {
+    id: "remera-raglan-chocolate",
+    name: "Remera raglan chocolate con beige",
+    collection: "la-vencida",
+    category: "remeras",
+    categoryLabel: "Remeras",
+    price: 24500,
+    availability: "instock",
+    availabilityLabel: "Disponible",
+    image: "./assets/Remera raglam marron con beige.PNG",
+    images: ["./assets/Remera raglam marron con beige.PNG"],
+    description: "Remera con mangas estilo raglan para dar mayor comodidad al movimiento y elaborada en tela waffle, ideal para ser usada en verano gracias a lo respirable y suave de la tela.",
+    materials: "Tela waffle",
+    sizes: "S - M - L",
+    sizeChartImage: "./assets/Tabla de talles Remera Raglan.png"
+  },
+  {
+    id: "remera-raglan-gris",
+    name: "Remera raglan gris con beige",
+    collection: "la-vencida",
+    category: "remeras",
+    categoryLabel: "Remeras",
+    price: 24500,
+    availability: "instock",
+    availabilityLabel: "Disponible",
+    image: "./assets/Remera raglan gris con beige.PNG",
+    images: ["./assets/Remera raglan gris con beige.PNG"],
+    description: "Remera con mangas estilo raglan para dar mayor comodidad al movimiento y elaborada en tela waffle, ideal para ser usada en verano gracias a lo respirable y suave de la tela.",
+    materials: "Tela waffle",
+    sizes: "S - M - L",
+    sizeChartImage: "./assets/Tabla de talles Remera Raglan.png"
+  },
+  {
+    id: "remera-raglan-chocolate-gris",
+    name: "Remera raglan chocolate con gris",
+    collection: "la-vencida",
+    category: "remeras",
+    categoryLabel: "Remeras",
+    price: 24500,
+    availability: "instock",
+    availabilityLabel: "Disponible",
+    image: "./assets/Remera raglan marron con gris.PNG",
+    images: ["./assets/Remera raglan marron con gris.PNG"],
+    description: "Remera con mangas estilo raglan para dar mayor comodidad al movimiento y elaborada en tela waffle, ideal para ser usada en verano gracias a lo respirable y suave de la tela.",
+    materials: "Tela waffle",
+    sizes: "S - M - L",
+    sizeChartImage: "./assets/Tabla de talles Remera Raglan.png"
+  },
+  {
+    id: "remera-raglan-gris-chocolate",
+    name: "Remera raglan gris con chocolate",
+    collection: "la-vencida",
+    category: "remeras",
+    categoryLabel: "Remeras",
+    price: 24500,
+    availability: "instock",
+    availabilityLabel: "Disponible",
+    image: "./assets/Remera raglan gris con marron.PNG",
+    images: ["./assets/Remera raglan gris con marron.PNG"],
+    description: "Remera con mangas estilo raglan para dar mayor comodidad al movimiento y elaborada en tela waffle, ideal para ser usada en verano gracias a lo respirable y suave de la tela.",
+    materials: "Tela waffle",
+    sizes: "S - M - L",
+    sizeChartImage: "./assets/Tabla de talles Remera Raglan.png"
+  },
+  {
+    id: "short-algodon-gris",
+    name: "Short algodón gris",
+    collection: "la-vencida",
+    category: "pantalones",
+    categoryLabel: "Pantalones",
+    price: 28000,
+    availability: "instock",
+    availabilityLabel: "Disponible",
+    image: "./assets/Short algodon gris delantero.PNG",
+    images: ["./assets/Short algodon gris delantero.PNG", "./assets/Short algodon gris trasero.PNG"],
+    description: "Pantalón corto intervenido en escocés, elaborado en algodón rústico peinado pensado para mantener la forma sin dar calor al cuerpo.",
+    materials: "Algodón rústico peinado",
+    sizes: "S - M - L",
+    sizeChartImage: "./assets/Tabla de talles Short Rustico.png"
+  },
+  {
+    id: "short-algodon-negro",
+    name: "Short algodón negro",
+    collection: "la-vencida",
+    category: "pantalones",
+    categoryLabel: "Pantalones",
+    price: 28000,
+    availability: "instock",
+    availabilityLabel: "Disponible",
+    image: "./assets/Short algodon negro delantero.PNG",
+    images: ["./assets/Short algodon negro delantero.PNG", "./assets/Short negro trasero.PNG"],
+    description: "Pantalón corto intervenido en escocés, elaborado en algodón rústico peinado pensado para mantener la forma sin dar calor al cuerpo.",
+    materials: "Algodón rústico peinado",
+    sizes: "S - M - L",
+    sizeChartImage: "./assets/Tabla de talles Short Rustico.png"
+  },
+  {
+    id: "bermuda-algodon-gris",
+    name: "Bermuda algodón gris",
+    collection: "la-vencida",
+    category: "pantalones",
+    categoryLabel: "Pantalones",
+    price: 31500,
+    availability: "instock",
+    availabilityLabel: "Disponible",
+    image: "./assets/Bermuda algodon gris delantero.PNG",
+    images: ["./assets/Bermuda algodon gris delantero.PNG", "./assets/Bermuda algodon gris trasero.PNG"],
+    description: "Pantalón corto intervenido en escocés, elaborado en algodón rústico peinado pensado para mantener la forma sin dar calor al cuerpo.",
+    materials: "Algodón rústico peinado",
+    sizes: "S - M - L",
+    sizeChartImage: "./assets/Tabla de talles Bermuda Rustico.png"
+  },
+  {
+    id: "bermuda-algodon-negro",
+    name: "Bermuda algodón negro",
+    collection: "la-vencida",
+    category: "pantalones",
+    categoryLabel: "Pantalones",
+    price: 31500,
+    availability: "instock",
+    availabilityLabel: "Disponible",
+    image: "./assets/Bermuda algodon negro delantero.PNG",
+    images: ["./assets/Bermuda algodon negro delantero.PNG", "./assets/Bermuda algodon negro trasero.PNG"],
+    description: "Pantalón corto intervenido en escocés, elaborado en algodón rústico peinado pensado para mantener la forma sin dar calor al cuerpo.",
+    materials: "Algodón rústico peinado",
+    sizes: "S - M - L",
+    sizeChartImage: "./assets/Tabla de talles Bermuda Rustico.png"
   }
 ];
 
@@ -339,7 +565,7 @@ function addToCart(product, size, qty = 1) {
       name: product.name,
       categoryLabel: product.categoryLabel,
       price: product.price,
-      image: product.images ? product.images[0] : product.image,
+      image: (product.images && product.images.length > 0) ? product.images[0] : (product.image || ''),
       size: size,
       quantity: qty,
       collection: product.collection
@@ -439,7 +665,10 @@ function updateCartUI() {
 
       return `
         <div class="cart-item">
-          <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+          ${item.image
+          ? `<img src="${item.image}" alt="${item.name}" class="cart-item-img">`
+          : `<div class="cart-item-img cart-item-img-placeholder" aria-label="${item.name}">FEL</div>`
+        }
           <div class="cart-item-info">
             <span class="cart-item-cat">${item.categoryLabel || ''}${is2AM ? ' • Colección 2 AM' : ''}</span>
             <h4 class="cart-item-title">${item.name}</h4>
@@ -585,7 +814,7 @@ function updateCartUI() {
         msg += `• Descuento aplicado — -${formatPrice(discountAmount)}\n`;
       }
 
-      const totalFormatted = hasShipping 
+      const totalFormatted = hasShipping
         ? formatPrice(finalTotalWithShipping)
         : `${formatPrice(finalTotal)} + envío`;
 
@@ -708,48 +937,58 @@ function openProductModal(productId) {
   const galleryContainer = document.querySelector('.modal-gallery');
   if (galleryContainer) {
     let currentImgIdx = 0;
-    const productImages = product.images && product.images.length > 0 ? product.images : [product.image];
-    const mainImgSrc = productImages[0];
+    const productImages = (product.images && product.images.length > 0 ? product.images : [product.image]).filter(Boolean);
 
-    galleryContainer.innerHTML = `<img id="modal-img" src="${mainImgSrc}" alt="${product.name}" title="Haz clic para ver foto completa" style="cursor: pointer;">`;
+    if (productImages.length === 0) {
+      galleryContainer.innerHTML = `
+        <div class="img-placeholder modal-img-placeholder" aria-label="${product.name}">
+          <span class="img-placeholder-brand">FEL</span>
+          <span class="img-placeholder-text">Imagen próximamente</span>
+        </div>
+      `;
+    } else {
+      const mainImgSrc = productImages[0];
 
-    const modalImg = document.getElementById('modal-img');
-    if (modalImg) {
-      modalImg.onclick = () => {
-        openLightboxModal(productImages, currentImgIdx, product.name);
-      };
-    }
+      galleryContainer.innerHTML = `<img id="modal-img" src="${mainImgSrc}" alt="${product.name}" title="Haz clic para ver foto completa" style="cursor: pointer;">`;
 
-    if (productImages.length > 1) {
-      // Render arrows
-      const prevBtn = document.createElement('button');
-      prevBtn.className = 'modal-gallery-arrow prev';
-      prevBtn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="currentColor"/></svg>`;
-      prevBtn.setAttribute('aria-label', 'Anterior imagen');
+      const modalImg = document.getElementById('modal-img');
+      if (modalImg) {
+        modalImg.onclick = () => {
+          openLightboxModal(productImages, currentImgIdx, product.name);
+        };
+      }
 
-      const nextBtn = document.createElement('button');
-      nextBtn.className = 'modal-gallery-arrow next';
-      nextBtn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" fill="currentColor"/></svg>`;
-      nextBtn.setAttribute('aria-label', 'Siguiente imagen');
+      if (productImages.length > 1) {
+        // Render arrows
+        const prevBtn = document.createElement('button');
+        prevBtn.className = 'modal-gallery-arrow prev';
+        prevBtn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="currentColor"/></svg>`;
+        prevBtn.setAttribute('aria-label', 'Anterior imagen');
 
-      const updateGalleryState = (index) => {
-        currentImgIdx = (index + productImages.length) % productImages.length;
-        const targetSrc = productImages[currentImgIdx];
-        if (modalImg) modalImg.src = targetSrc;
-      };
+        const nextBtn = document.createElement('button');
+        nextBtn.className = 'modal-gallery-arrow next';
+        nextBtn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" fill="currentColor"/></svg>`;
+        nextBtn.setAttribute('aria-label', 'Siguiente imagen');
 
-      prevBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        updateGalleryState(currentImgIdx - 1);
-      });
+        const updateGalleryState = (index) => {
+          currentImgIdx = (index + productImages.length) % productImages.length;
+          const targetSrc = productImages[currentImgIdx];
+          if (modalImg) modalImg.src = targetSrc;
+        };
 
-      nextBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        updateGalleryState(currentImgIdx + 1);
-      });
+        prevBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          updateGalleryState(currentImgIdx - 1);
+        });
 
-      galleryContainer.appendChild(prevBtn);
-      galleryContainer.appendChild(nextBtn);
+        nextBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          updateGalleryState(currentImgIdx + 1);
+        });
+
+        galleryContainer.appendChild(prevBtn);
+        galleryContainer.appendChild(nextBtn);
+      }
     }
   }
 
@@ -1068,7 +1307,13 @@ function createProductCardHTML(product) {
     <div class="product-card" onclick="openProductModal('${product.id}')" tabindex="0" role="button" aria-label="Ver detalles de ${product.name}" data-category="${product.category}">
       <span class="product-badge ${product.availability}">${product.availabilityLabel}</span>
       <div class="product-img-wrapper">
-        <img class="product-img" src="${product.image}" alt="${product.name}" loading="lazy">
+        ${product.image
+      ? `<img class="product-img" src="${product.image}" alt="${product.name}" loading="lazy">`
+      : `<div class="img-placeholder product-img-placeholder" aria-label="${product.name}">
+              <span class="img-placeholder-brand">FEL</span>
+              <span class="img-placeholder-text">Imagen próximamente</span>
+            </div>`
+    }
       </div>
       <div class="product-info">
         <span class="product-category">${product.categoryLabel}</span>
@@ -1259,9 +1504,10 @@ function createCollectionFolderCardHTML(collection) {
 
   const availabilityText = hasAvailableProduct ? 'Disponible' : 'Agotada';
   const availabilityClass = hasAvailableProduct ? 'instock' : 'ofstock';
+  const soldOutCardClass = hasAvailableProduct ? '' : ' is-sold-out';
 
   return `
-    <div class="collection-folder-card" onclick="openCollectionFolder('${collection.id}')" tabindex="0" role="button" aria-label="Abrir ${collection.name}" title="${countLabel}">
+    <div class="collection-folder-card${soldOutCardClass}" onclick="openCollectionFolder('${collection.id}')" tabindex="0" role="button" aria-label="Abrir ${collection.name}" title="${countLabel}">
       <div class="folder-tab">
         <span class="folder-tab-label">${collection.subtitle || 'Cápsula Exhibida'}</span>
         <span class="folder-tab-badge ${availabilityClass}">${availabilityText}</span>
@@ -1271,7 +1517,13 @@ function createCollectionFolderCardHTML(collection) {
         <div class="folder-cover-wrapper">
           <div class="folder-stacked-card stacked-1"></div>
           <div class="folder-stacked-card stacked-2"></div>
-          <img src="${collection.coverImage}" alt="${collection.name}" class="folder-cover-img" loading="lazy">
+          ${collection.coverImage
+      ? `<img src="${collection.coverImage}" alt="${collection.name}" class="folder-cover-img" loading="lazy">`
+      : `<div class="img-placeholder folder-cover-placeholder" aria-label="${collection.name}">
+                <span class="img-placeholder-brand">FEL</span>
+                <span class="img-placeholder-text">Imagen próximamente</span>
+              </div>`
+    }
           <div class="folder-cover-overlay">
             <span class="folder-preview-pill">Explorar prendas (${itemCount})</span>
           </div>
