@@ -417,19 +417,35 @@ function formatPrice(amount) {
 let cart = [];
 let shippingState = {
   zip: '',
-  method: null, // 'branch' | 'home'
+  method: null, // 'branch' | 'home' | 'pickup'
   cost: 0
 };
+
+function getShippingCost(method) {
+  if (method === 'pickup') return 0;
+  if (method === 'home') return 13000;
+  if (method === 'branch') return 9500;
+  return 0;
+}
 
 function loadShipping() {
   try {
     const saved = localStorage.getItem('fel_shipping');
     if (saved) {
       const parsed = JSON.parse(saved);
+      const zip = (parsed.zip || '').trim();
+      if (!zip || !/\d/.test(zip)) {
+        shippingState = { zip: '', method: null, cost: 0 };
+        return;
+      }
+      let method = parsed.method || null;
+      if (method === 'pickup' && zip !== '3228') {
+        method = 'branch';
+      }
       shippingState = {
-        zip: parsed.zip || '',
-        method: parsed.method || null,
-        cost: typeof parsed.cost === 'number' ? parsed.cost : 0
+        zip: zip,
+        method: method,
+        cost: method ? getShippingCost(method) : 0
       };
     }
   } catch (e) {
@@ -449,9 +465,9 @@ function calculateShipping(zipInputVal) {
   const zip = (zipInputVal || '').trim();
   const errorEl = document.getElementById('cart-shipping-error');
 
-  if (!zip) {
+  if (!zip || !/\d/.test(zip)) {
     if (errorEl) {
-      errorEl.textContent = 'Por favor, ingresá un código postal.';
+      errorEl.textContent = 'Por favor, ingresá un código postal válido.';
       errorEl.style.display = 'block';
     }
     return false;
@@ -464,12 +480,12 @@ function calculateShipping(zipInputVal) {
 
   shippingState.zip = zip;
 
-  if (!shippingState.method) {
+  if (!shippingState.method || (shippingState.method === 'pickup' && zip !== '3228')) {
     shippingState.method = 'branch';
   }
 
   // Same price for all postal codes, including 3000
-  shippingState.cost = shippingState.method === 'home' ? 13000 : 9500;
+  shippingState.cost = getShippingCost(shippingState.method);
 
   saveShipping();
   renderShippingUI();
@@ -478,8 +494,9 @@ function calculateShipping(zipInputVal) {
 }
 
 function selectShippingMethod(method) {
+  if (method === 'pickup' && shippingState.zip !== '3228') return;
   shippingState.method = method;
-  shippingState.cost = method === 'home' ? 13000 : 9500;
+  shippingState.cost = getShippingCost(method);
   saveShipping();
   renderShippingUI();
   updateCartUI();
@@ -490,10 +507,13 @@ function renderShippingUI() {
   const optionsContainer = document.getElementById('cart-shipping-options');
   const branchRadio = document.getElementById('shipping-opt-branch');
   const homeRadio = document.getElementById('shipping-opt-home');
+  const pickupRadio = document.getElementById('shipping-opt-pickup');
   const branchLabel = document.getElementById('shipping-opt-branch-label');
   const homeLabel = document.getElementById('shipping-opt-home-label');
+  const pickupLabel = document.getElementById('shipping-opt-pickup-label');
   const branchCost = document.getElementById('shipping-opt-branch-cost');
   const homeCost = document.getElementById('shipping-opt-home-cost');
+  const pickupCost = document.getElementById('shipping-opt-pickup-cost');
 
   if (zipInput && shippingState.zip && !zipInput.value) {
     zipInput.value = shippingState.zip;
@@ -501,29 +521,35 @@ function renderShippingUI() {
 
   if (!optionsContainer) return;
 
-  if (shippingState.zip) {
+  const hasZip = Boolean(shippingState.zip && /\d/.test(shippingState.zip));
+  const isChajari = shippingState.zip === '3228';
+
+  if (hasZip) {
     optionsContainer.style.display = 'flex';
 
     if (branchCost) branchCost.textContent = formatPrice(9500);
     if (homeCost) homeCost.textContent = formatPrice(13000);
+    if (pickupCost) pickupCost.textContent = 'Gratis';
 
-    if (branchRadio && homeRadio && branchLabel && homeLabel) {
-      if (shippingState.method === 'home') {
-        homeRadio.checked = true;
-        branchRadio.checked = false;
-        homeLabel.classList.add('selected');
-        branchLabel.classList.remove('selected');
-      } else {
-        branchRadio.checked = true;
-        homeRadio.checked = false;
-        branchLabel.classList.add('selected');
-        homeLabel.classList.remove('selected');
-      }
-    }
+    if (branchLabel) branchLabel.style.display = 'flex';
+    if (homeLabel) homeLabel.style.display = 'flex';
+    if (pickupLabel) pickupLabel.style.display = isChajari ? 'flex' : 'none';
+
+    if (branchRadio) branchRadio.checked = shippingState.method === 'branch';
+    if (homeRadio) homeRadio.checked = shippingState.method === 'home';
+    if (pickupRadio) pickupRadio.checked = isChajari && shippingState.method === 'pickup';
+
+    if (branchLabel) branchLabel.classList.toggle('selected', shippingState.method === 'branch');
+    if (homeLabel) homeLabel.classList.toggle('selected', shippingState.method === 'home');
+    if (pickupLabel) pickupLabel.classList.toggle('selected', isChajari && shippingState.method === 'pickup');
   } else {
     optionsContainer.style.display = 'none';
     if (branchLabel) branchLabel.classList.remove('selected');
     if (homeLabel) homeLabel.classList.remove('selected');
+    if (pickupLabel) {
+      pickupLabel.style.display = 'none';
+      pickupLabel.classList.remove('selected');
+    }
   }
 }
 
@@ -714,22 +740,27 @@ function updateCartUI() {
     const discountAmount = Math.round(discountableSubtotal * discountPercent);
     const finalTotal = subtotalAll - discountAmount;
 
-    // Update Promo Banner
+    // Update Promo Banner (solo visible si hay al menos 1 prenda de Colección 2 AM)
     const promoBanner = document.getElementById('cart-promo-banner');
     if (promoBanner) {
       if (count2am === 0) {
+        promoBanner.style.display = 'none';
         promoBanner.className = 'cart-promo-banner';
-        promoBanner.innerHTML = `<span class="cart-promo-banner-icon">✨</span> <span><strong>Promo Colección 2 AM:</strong> 2 prendas con <strong>10% OFF</strong> | 3 prendas con <strong>20% OFF</strong> (aplica en 3 prendas)</span>`;
+        promoBanner.innerHTML = '';
       } else if (count2am === 1) {
+        promoBanner.style.display = 'flex';
         promoBanner.className = 'cart-promo-banner';
         promoBanner.innerHTML = `<span class="cart-promo-banner-icon">🔥</span> <span>¡Llevás 1 prenda! Agregá <strong>1 prenda más</strong> de la Colección 2 AM para activar <strong>10% OFF</strong></span>`;
       } else if (count2am === 2) {
+        promoBanner.style.display = 'flex';
         promoBanner.className = 'cart-promo-banner active-discount';
         promoBanner.innerHTML = `<span class="cart-promo-banner-icon">🎉</span> <span><strong>¡10% OFF aplicado!</strong> Agregá 1 prenda más de la Colección 2 AM para obtener <strong>20% OFF</strong></span>`;
       } else if (count2am === 3) {
+        promoBanner.style.display = 'flex';
         promoBanner.className = 'cart-promo-banner active-discount';
         promoBanner.innerHTML = `<span class="cart-promo-banner-icon">🔥</span> <span><strong>¡20% OFF aplicado!</strong> Aplica en tus 3 prendas de Colección 2 AM</span>`;
       } else {
+        promoBanner.style.display = 'flex';
         promoBanner.className = 'cart-promo-banner active-discount';
         promoBanner.innerHTML = `<span class="cart-promo-banner-icon">🔥</span> <span><strong>¡20% OFF aplicado!</strong> Aplica en 3 prendas de la Colección 2 AM</span>`;
       }
@@ -747,8 +778,11 @@ function updateCartUI() {
     const totalPriceEl = document.getElementById('cart-total-price');
     const totalLabelEl = document.getElementById('cart-total-label');
 
-    const hasShipping = Boolean(shippingState.zip && shippingState.method);
-    const shippingCost = hasShipping ? shippingState.cost : 0;
+    const hasZip = Boolean(shippingState.zip && /\d/.test(shippingState.zip));
+    const isChajari = shippingState.zip === '3228';
+    const isPickup = isChajari && shippingState.method === 'pickup';
+    const hasShipping = Boolean(hasZip && shippingState.method && (shippingState.method !== 'pickup' || isChajari));
+    const shippingCost = hasShipping ? getShippingCost(shippingState.method) : 0;
     const finalTotalWithShipping = finalTotal + shippingCost;
 
     renderShippingUI();
@@ -776,13 +810,17 @@ function updateCartUI() {
       if (shippingRow) {
         shippingRow.style.display = 'flex';
         if (shippingLabelEl) {
-          shippingLabelEl.textContent = shippingState.method === 'home'
-            ? 'Envío a domicilio:'
-            : 'Envío a sucursal:';
+          if (isPickup) {
+            shippingLabelEl.textContent = 'Retiro Chajarí, Entre Ríos:';
+          } else {
+            shippingLabelEl.textContent = shippingState.method === 'home'
+              ? 'Envío a domicilio:'
+              : 'Envío a sucursal:';
+          }
         }
         if (shippingPriceEl) {
-          shippingPriceEl.textContent = `+${formatPrice(shippingCost)}`;
-          shippingPriceEl.className = 'cart-shipping-value';
+          shippingPriceEl.textContent = isPickup ? 'Gratis' : `+${formatPrice(shippingCost)}`;
+          shippingPriceEl.className = isPickup ? 'cart-shipping-value free' : 'cart-shipping-value';
         }
       }
       if (totalLabelEl) totalLabelEl.textContent = 'Total:';
@@ -804,10 +842,14 @@ function updateCartUI() {
       });
 
       if (hasShipping) {
-        const methodName = shippingState.method === 'home'
-          ? 'Envío a domicilio'
-          : 'Envío a sucursal de Correo Argentino';
-        msg += `• ${methodName} (${shippingState.zip}) — ${formatPrice(shippingCost)}\n`;
+        if (isPickup) {
+          msg += `• Retiro Chajarí, Entre Ríos — Gratis\n`;
+        } else {
+          const methodName = shippingState.method === 'home'
+            ? 'Envío a domicilio'
+            : 'Envío a sucursal de Correo Argentino';
+          msg += `• ${methodName} (${shippingState.zip}) — ${formatPrice(shippingCost)}\n`;
+        }
       }
 
       if (discountAmount > 0) {
@@ -1226,8 +1268,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const shippingZipInput = document.getElementById('cart-shipping-zip');
   const branchRadio = document.getElementById('shipping-opt-branch');
   const homeRadio = document.getElementById('shipping-opt-home');
+  const pickupRadio = document.getElementById('shipping-opt-pickup');
   const branchLabel = document.getElementById('shipping-opt-branch-label');
   const homeLabel = document.getElementById('shipping-opt-home-label');
+  const pickupLabel = document.getElementById('shipping-opt-pickup-label');
 
   if (shippingCalcBtn && shippingZipInput) {
     shippingCalcBtn.addEventListener('click', () => {
@@ -1246,6 +1290,15 @@ document.addEventListener('DOMContentLoaded', () => {
       if (errorEl) {
         errorEl.textContent = '';
         errorEl.style.display = 'none';
+      }
+      const val = shippingZipInput.value.trim();
+      if (/\d/.test(val)) {
+        calculateShipping(val);
+      } else {
+        shippingState = { zip: '', method: null, cost: 0 };
+        saveShipping();
+        renderShippingUI();
+        updateCartUI();
       }
     });
   }
@@ -1267,6 +1320,16 @@ document.addEventListener('DOMContentLoaded', () => {
     homeLabel.addEventListener('click', (e) => {
       if (e.target !== homeRadio) {
         selectShippingMethod('home');
+      }
+    });
+  }
+  if (pickupRadio) {
+    pickupRadio.addEventListener('change', () => selectShippingMethod('pickup'));
+  }
+  if (pickupLabel) {
+    pickupLabel.addEventListener('click', (e) => {
+      if (e.target !== pickupRadio) {
+        selectShippingMethod('pickup');
       }
     });
   }

@@ -2200,6 +2200,11 @@ hr {
   color: var(--color-primary);
 }
 
+.cart-shipping-value.free,
+.cart-shipping-opt-cost.free {
+  color: #2e7d32;
+}
+
 .cart-total-row {
   display: flex;
   justify-content: space-between;
